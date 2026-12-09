@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pantry & Spice Manager</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container py-4">
+    <h1 class="brand-title mb-4">PANTRY & SPICE INVENTORY</h1>
+
+    <!-- Summary Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="stat-card">
+          <span class="stat-label">TOTAL ITEMS</span>
+          <h2 id="totalCount">0</h2>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card border-warning">
+          <span class="stat-label text-warning">EXPIRING SOON (≤ 7 DAYS)</span>
+          <h2 id="soonCount" class="text-warning">0</h2>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card border-danger">
+          <span class="stat-label text-danger">EXPIRED</span>
+          <h2 id="expiredCount" class="text-danger">0</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Item Form -->
+    <div class="panel mb-4">
+      <h5 class="section-title mb-3">ADD ITEM OR SPICE</h5>
+      <form id="itemForm" class="row g-2">
+        <div class="col-md-3">
+          <input type="text" id="name" class="form-control" placeholder="e.g., Cumin Seeds" required />
+        </div>
+        <div class="col-md-2">
+          <select id="category" class="form-select">
+            <option value="Spice">Spice</option>
+            <option value="Grain">Grain / Dal</option>
+            <option value="Produce">Produce</option>
+            <option value="Dairy">Dairy / Eggs</option>
+            <option value="Oil & Ghee">Oil & Ghee</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <input type="number" step="0.1" min="0" id="quantity" class="form-control" placeholder="Qty" required />
+        </div>
+        <div class="col-md-2">
+          <select id="unit" class="form-select">
+            <option value="g">g</option>
+            <option value="kg">kg</option>
+            <option value="ml">ml</option>
+            <option value="pcs">pcs</option>
+            <option value="tbsp">tbsp</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <input type="date" id="expiry" class="form-control" required />
+        </div>
+        <div class="col-md-1 d-grid">
+          <button type="submit" class="btn btn-accent">Add</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Stock Table -->
+    <div class="panel mb-4">
+      <h5 class="section-title mb-3">CURRENT STOCK</h5>
+      <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Category</th>
+              <th>Stock</th>
+              <th>Expiry Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryBody"></tbody>
+        </table>
+      </div>
+    </div>
+<input type="date" id="expiry" class="form-control" min="2024-01-01" max="2099-12-31" required />
+
+    <!-- Recipe Suggestions -->
+    <div class="panel">
+      <h5 class="section-title mb-3">RECIPES YOU CAN MAKE</h5>
+      <div id="recipesContainer" class="row g-3"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
